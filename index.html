@@ -683,10 +683,11 @@ function clockParts(ms) {
 }
 function nowStr() { const p = clockParts(nowMs()); return p.hour + ':' + p.minute + ':' + p.second; }
 
-// Agenda slots in minutes since midnight, 15 Oct 2026 (picker defaults to General on any other day)
+// Agenda slots in local minutes since midnight; the picker pre-selects by time of day (General outside 10:00-16:30)
 const SESSIONS = [
-  [600, 'Strategy and primer'], [690, 'Customer stories'], [730, 'Lunch'], [770, 'BG1 Analytics'],
-  [810, 'BG2 Semantics and ontology'], [850, 'BG3 AI'], [890, 'Coffee'], [900, 'BG4 OneLake'], [935, 'Objections and close'],
+  [600, 'Strategy/Positioning (+OneLake)'], [690, 'Customer Stories'], [720, 'Break'],
+  [735, 'Battleground Semantics/Ontology'], [780, 'Lunch'], [840, 'Battleground Analytics/Reporting'],
+  [885, 'Battleground AI'], [930, 'Break'], [945, 'Objection Handling'], [990, 'General'],
 ];
 function slotFor(minutes) {
   let slot = 'General';
@@ -695,12 +696,11 @@ function slotFor(minutes) {
 }
 function currentSession() {
   const p = clockParts(nowMs());
-  if (p.year + '-' + p.month + '-' + p.day !== '2026-10-15') return 'General';
   return slotFor(Number(p.hour) * 60 + Number(p.minute));
 }
 function buildSessionOptions() {
   const sel = document.getElementById('modal-session');
-  ['General', ...SESSIONS.map(s => s[1]), 'Other'].forEach(name => {
+  [...new Set(['General', ...SESSIONS.map(s => s[1]), 'Other'])].forEach(name => {
     const o = document.createElement('option'); o.value = name; o.textContent = name; sel.appendChild(o);
   });
 }
@@ -2114,7 +2114,7 @@ document.addEventListener('keydown', (e) => {
   }
   function openBattle() {
     if (!BATTLE_ON) { toast('<b>The Grail is not yet uncovered.</b><br>Visit more obelisks and come back later today.', 5000); return; }
-    if (!['Lunch', 'Coffee', 'General', 'Other'].includes(currentSession())) {
+    if (!['Lunch', 'Break', 'General', 'Other'].includes(currentSession())) {
       toast('<b>To battle!</b><br>Squares said during the fight can still be marked afterwards.', 4500);
     }
     loadBattle().then(() => {
