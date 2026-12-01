@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="build" content="bb-20261015T065239Z">
 <meta name="theme-color" content="#0B2026">
-<title>Battleground Bingo · Central Compete Workshop</title>
-<meta property="og:title" content="Battleground Bingo · Central Compete Workshop">
+<title>Battleground Bingo</title>
+<meta property="og:title" content="Battleground Bingo">
 <meta property="og:description" content="Spot it, tap it, claim it. Five in a row wins.">
 <link rel="icon" href="assets/red-crest.webp?v=bb-20261015T065239Z">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,6 @@
   .setup-banners .banner { width: 84px; height: auto; flex-shrink: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
   .setup-title { flex: 1; min-width: 0; padding-top: 26px; }
   .setup-title h1 { font-size: 33px; font-weight: 900; line-height: 1.05; color: var(--fire2); letter-spacing: 0.5px; }
-  .setup-title .subtitle { font-size: 13px; color: var(--muted); margin-top: 8px; letter-spacing: 0.3px; }
   .setup-title .vs { margin-top: 14px; font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 12.5px; line-height: 1.6; }
   .vs .ally { color: var(--fire3); }
   .vs .foe-txt { color: var(--teal2); }
@@ -442,7 +441,6 @@
     <img class="banner" src="assets/red-banner.webp?v=bb-20261015T065239Z" alt="Red dragon banner" width="199" height="540">
     <div class="setup-title">
       <h1>Battleground Bingo</h1>
-      <div class="subtitle">Central Compete Workshop</div>
       <div class="vs"><span class="ally">Red dragon: us</span><br><span class="foe-txt">Teal dragon: the foe</span></div>
     </div>
     <img class="banner" src="assets/teal-banner.webp?v=bb-20261015T065239Z" alt="Teal dragon banner" width="193" height="540">
@@ -464,7 +462,7 @@
     <h3>Winning</h3>
     <ul>
       <li><strong>In the room:</strong> yell BINGO!</li>
-      <li><strong>Remote:</strong> post BINGO with a screenshot of your card and activity log in <strong>#fabric-compete-roadshow-central</strong> on Slack. On a phone, scroll down for the log; on a laptop, zoom out (Ctrl or Cmd and minus) until both fit. Not in that channel? Post it in the Meet chat.</li>
+      <li><strong>Remote:</strong> post BINGO with a screenshot of your card and activity log in the <strong>Meet chat</strong>. On a phone, scroll down for the log; on a laptop, zoom out (Ctrl or Cmd and minus) until both fit.</li>
       <li>Claims are checked by hand from your screenshot. If a square is rejected, play continues.</li>
     </ul>
     <h3>Bonus: blackout</h3>
@@ -964,7 +962,7 @@ function checkBingo() {
 }
 
 // --- Banner ---
-const HOW_TO_CLAIM = 'In the room: yell BINGO. Remote: post screenshots of your card and activity log in #fabric-compete-roadshow-central on Slack (or in the Meet chat).';
+const HOW_TO_CLAIM = 'In the room: yell BINGO. Remote: post screenshots of your card and activity log in the Meet chat.';
 function showBanner(kind, lines) {
   const banner = document.getElementById('bingo-banner');
   const img = document.getElementById('bingo-serpent');
