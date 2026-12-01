@@ -442,7 +442,7 @@
     <img class="banner" src="assets/red-banner.webp?v=bb-20261015T065239Z" alt="Red dragon banner" width="199" height="540">
     <div class="setup-title">
       <h1>Battleground Bingo</h1>
-      <div class="subtitle">Central Compete Workshop · 15 October</div>
+      <div class="subtitle">Central Compete Workshop</div>
       <div class="vs"><span class="ally">Red dragon: us</span><br><span class="foe-txt">Teal dragon: the foe</span></div>
     </div>
     <img class="banner" src="assets/teal-banner.webp?v=bb-20261015T065239Z" alt="Teal dragon banner" width="193" height="540">
@@ -456,8 +456,8 @@
     <ul>
       <li>Enter your name to get your <strong>own shuffled card</strong>.</li>
       <li>When you spot something happen, <strong>tap the square</strong>.</li>
-      <li>Pick the <strong>session</strong> and note <strong>who said it</strong>. The time is stamped for you, in Munich time. That is your evidence.</li>
-      <li>It counts when it is <strong>said out loud or shown on screen</strong> in a session (the chat does not count). Marks count from 10:00 Munich time.</li>
+      <li>Pick the <strong>session</strong> and note <strong>who said it</strong>. The time is stamped for you. That is your evidence.</li>
+      <li>It counts when it is <strong>said out loud or shown on screen</strong> in a session (the chat does not count).</li>
       <li>The centre square is <strong>free</strong>.</li>
       <li>Your hero earns <strong>XP</strong>: 400 per square, 800 per completed line, 2,000 for a blackout, and 500 per Battleground win (first five). Levels follow the game's experience table. Squares, lines and wins also pay <strong>gold</strong>: tap Recruit to buy troops for the Battleground.</li>
     </ul>
@@ -479,7 +479,7 @@
   <h2>Enter your name, hero</h2>
   <p>Your card is shuffled from your name: everyone gets the same squares in a different order.</p>
   <input type="text" id="setup-name" placeholder="Your name" autocomplete="off" aria-label="Your name" maxlength="40">
-  <p class="setup-rule">It counts when it is said out loud or shown on screen in a session, from 10:00 Munich time. Saying it yourself does not count.</p>
+  <p class="setup-rule">It counts when it is said out loud or shown on screen in a session. Saying it yourself does not count.</p>
   <fieldset class="hero-pick" id="hero-pick">
     <legend>Choose your hero</legend>
     <div class="hero-grid" id="hero-grid"></div>
@@ -543,7 +543,7 @@
 
   <div class="game-sidebar frame">
     <div class="sidebar-title"><svg class="ic" aria-hidden="true"><use href="#i-rules"></use></svg> Activity log</div>
-    <div class="sidebar-sub">15 October · Munich time. This is your evidence: keep it in your screenshot.</div>
+    <div class="sidebar-sub">This is your evidence: keep it in your screenshot.</div>
     <div class="log-entries" id="log-entries">
       <div class="log-empty">No squares marked yet.</div>
     </div>
@@ -570,7 +570,7 @@
     <select id="modal-session"></select>
     <label for="modal-note">Who said it?</label>
     <input type="text" id="modal-note" placeholder='e.g. "Presenter" or "AE in the room"' autocomplete="off" maxlength="120">
-    <div class="modal-hint">The time is stamped for you, in Munich time.</div>
+    <div class="modal-hint">The time is stamped for you.</div>
     <div class="modal-btns">
       <button type="button" class="btn-skip" id="btn-skip">Mark, no note</button>
       <button type="button" class="btn-confirm" id="btn-confirm">Save &amp; mark</button>
@@ -668,24 +668,24 @@ function loadState() {
 
 window.addEventListener('storage', (e) => { if (e.key === STATE_KEY || e.key === storageKey('hero')) location.reload(); });
 
-// --- Munich time: the workshop clock for the log and the session picker ---
+// --- Local clock for the log and the session picker ---
 // The ?now= clock override exists for local testing only, so nobody can forge times on the live site
 const NOW_PARAM = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? new URLSearchParams(location.search).get('now') : null;
 const NOW_BASE = NOW_PARAM ? Date.parse(NOW_PARAM) : NaN;
 const PERF_0 = performance.now();
 function nowMs() { return Number.isNaN(NOW_BASE) ? Date.now() : NOW_BASE + (performance.now() - PERF_0); }
-const MUNICH = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+const CLOCK = new Intl.DateTimeFormat('en-GB', {
+  year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
 });
-function munichParts(ms) {
+function clockParts(ms) {
   const out = {};
-  for (const p of MUNICH.formatToParts(new Date(ms))) out[p.type] = p.value;
+  for (const p of CLOCK.formatToParts(new Date(ms))) out[p.type] = p.value;
   return out;
 }
-function nowStr() { const p = munichParts(nowMs()); return p.hour + ':' + p.minute + ':' + p.second; }
+function nowStr() { const p = clockParts(nowMs()); return p.hour + ':' + p.minute + ':' + p.second; }
 
-// Agenda slots in Munich minutes since midnight, 15 Oct 2026
+// Agenda slots in minutes since midnight, 15 Oct 2026 (picker defaults to General on any other day)
 const SESSIONS = [
   [600, 'Strategy and primer'], [690, 'Customer stories'], [730, 'Lunch'], [770, 'BG1 Analytics'],
   [810, 'BG2 Semantics and ontology'], [850, 'BG3 AI'], [890, 'Coffee'], [900, 'BG4 OneLake'], [935, 'Objections and close'],
@@ -696,7 +696,7 @@ function slotFor(minutes) {
   return slot;
 }
 function currentSession() {
-  const p = munichParts(nowMs());
+  const p = clockParts(nowMs());
   if (p.year + '-' + p.month + '-' + p.day !== '2026-10-15') return 'General';
   return slotFor(Number(p.hour) * 60 + Number(p.minute));
 }
